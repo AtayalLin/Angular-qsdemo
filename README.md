@@ -177,7 +177,38 @@ survey-question  ──(router state)──▶  survey-preview  ──(HTTP POST
      └──────────(router state)──────────────┘
               （點「返回修改」時答案保留）
 ```
+### 系統分層架構圖
 
+```mermaid
+graph TD
+    A["Angular 19 前端<br/>Standalone Components"] -->|"HTTP / RESTful API"| B["Spring Boot 後端<br/>Controller → Service → DAO"]
+    B -->|"JPA / Hibernate"| C[("MySQL 資料庫")]
+
+    C --> D["quiz 問卷主表<br/>PK: id"]
+    C --> E["questions 題目表<br/>複合主鍵: quiz_id + question_id"]
+    C --> F["fillin 填答記錄表<br/>複合主鍵: quiz_id + question_id + email"]
+    C --> G["user 使用者表<br/>PK: email"]
+
+    D -.外鍵.-> E
+    D -.外鍵.-> F
+```
+
+---
+
+### 開發過程中最具挑戰性的技術決策
+
+**資料庫設計：複合主鍵（Composite Primary Key）**
+
+在設計 `questions` 與 `fillin` 這兩張表時，我沒有直接用單一自增 ID 當主鍵，而是設計成複合主鍵：
+
+- `questions` 表：`PRIMARY KEY (quiz_id, question_id)`，搭配獨立的 `QuestionId.java` 主鍵類別
+- `fillin` 表：`PRIMARY KEY (quiz_id, question_id, email)`，搭配 `FillinId.java`
+
+原因是一個題目必然歸屬於某一份問卷，一筆填答紀錄則必然對應「某問卷的某一題被某位使用者回答」這個唯一組合。用複合主鍵直接在資料庫層就能防止「同一人對同一問卷同一題重複填答」這類異常資料，不需要額外在應用層寫重複檢查的邏輯。
+
+**CRUD 資料型態對應的真實踩坑**
+
+開發過程中遇到查詢功能一直失敗的問題：使用者查詢自己的填答歷史（`/quiz/feedback`）時，後端永遠回傳空結果。追查後發現是 `FeedbackReq.java` 的 getter 方法寫死回傳固定值，導致實際查詢時 `quizId` 永遠是 `0`、`email` 永遠是 `null`，跟前端實際送出的資料完全對不上——程式碼能編譯、也不會報錯，但邏輯是錯的。這讓我後續在每個 Request/Response 物件寫完後，會逐一驗證 getter/setter 是否真的對應到欄位，而不是只確認能不能編譯過。
 ---
 
 ## 🛠️ 本地端安裝與啟動 (Local Setup)
