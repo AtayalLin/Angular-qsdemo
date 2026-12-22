@@ -18,7 +18,14 @@ QSDemo 是一個前後端完全分離的企業級問卷管理平台。前端採�
 
 > **[👉 立即進入 QSDemo Live 👈](https://AtayalLin.github.io/Angular-qsdemo/)**
 
-> ⚠️ GitHub Pages 為靜態前端展示，部分需要後端 API 的功能（登入、送出填答等）須在本機啟動後端才能正常運作。UI 操作流程與頁面切換可完整體驗。
+> 線上展示版不需要後端：瀏覽器內的示範後端（`src/app/demo/`）提供 6 份問卷，涵蓋填答中、已過期、未發佈三種狀態，可以瀏覽、填答、登入會員中心與管理後台。資料只存在你的瀏覽器，頁首可「重設示範資料」。
+>
+> | 身分 | 帳號 | 密碼 |
+> |---|---|---|
+> | 管理員 | admin@example.com | demo1234 |
+> | 會員 | member@example.com | demo1234 |
+>
+> 示範後端只在 GitHub Pages 建置（`ng build --configuration production,pages`）時啟用；本機 `ng serve` 仍連線 `http://localhost:8080` 的 Spring Boot 後端。
 
 ---
 

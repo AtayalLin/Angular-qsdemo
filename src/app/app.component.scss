@@ -1,0 +1,25 @@
+
+/* 線上展示提示列：固定在頁面頂端的細長說明條，不遮住原本版面 */
+.demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #fef3c7;
+  border-bottom: 1px solid #f59e0b;
+
+  button {
+    padding: 2px 10px;
+    font-size: 12px;
+    color: #92400e;
+    cursor: pointer;
+    background: #fff;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+  }
+}

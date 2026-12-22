@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { environment } from '../environments/environment';
+import { resetDemoDb } from './demo/demo-backend.interceptor';
+import { DEMO_ADMIN_EMAIL, DEMO_MEMBER_EMAIL, DEMO_PASSWORD } from './demo/demo-data';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +11,19 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
+  // 線上展示提示列：只在 GitHub Pages 版本顯示，告訴訪客資料是示範用與示範帳號
+  readonly isDemo = environment.useDemoBackend;
+  readonly demoAccounts = { admin: DEMO_ADMIN_EMAIL, member: DEMO_MEMBER_EMAIL, password: DEMO_PASSWORD };
+
+  /** 清除瀏覽器裡的示範資料並重新載入，回到初始的 6 份問卷 */
+  resetDemo(): void {
+    resetDemoDb();
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('isAdmin');
+    localStorage.removeItem('userRole');
+    window.location.reload();
+  }
+
   ngOnInit(): void {
     // 應用程式初始化時，自動植入測試帳號資料
     this.seedTestAccount();
