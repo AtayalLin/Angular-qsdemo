@@ -1,1 +1,9 @@
+<!-- 線上展示提示列：GitHub Pages 版本才會出現，本機開發不顯示 -->
+@if (isDemo) {
+  <div class="demo-banner" role="note">
+    <span>線上展示版：資料為示範用，只存在你的瀏覽器。</span>
+    <span>管理員 {{ demoAccounts.admin }}・會員 {{ demoAccounts.member }}・密碼 {{ demoAccounts.password }}</span>
+    <button type="button" (click)="resetDemo()">重設示範資料</button>
+  </div>
+}
 <router-outlet></router-outlet>

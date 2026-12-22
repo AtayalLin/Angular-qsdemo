@@ -21,8 +21,8 @@ jobs:
       - name: Install and Build
         run: |
           npm ci
-          # 使用 angular.json 中設定的生產環境路徑進行編譯
-          npx ng build --configuration production
+          # production,pages：生產環境建置＋線上展示用的示範後端（見 src/environments/environment.pages.ts）
+          npx ng build --configuration production,pages
           # 複製 404.html 以支援重新整理頁面
           cp dist/qsdemo/browser/index.html dist/qsdemo/browser/404.html
 
